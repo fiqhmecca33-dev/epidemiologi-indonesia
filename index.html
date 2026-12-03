@@ -9,6 +9,23 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
+   .research-note {
+
+    background: #f8fafc;
+
+    border-left: 4px solid #0d9488;
+
+    padding: 12px;
+
+    margin-top: 12px;
+
+    border-radius: 6px;
+
+    line-height: 1.6;
+
+    color: #334155;
+
+    font-size: 14px;}
 * { box-sizing: border-box; }
 
 body {
@@ -438,10 +455,27 @@ function tampilkanProvinsi() {
       }
     });
 
-    const status = document.createElement("span");
-    status.className = "status";
-    status.textContent = d.status_verifikasi || "Status belum dicatat";
-    kartu.appendChild(status);
+    // Catatan penelitian
+const catatan = document.createElement("p");
+catatan.className = "research-note";
+
+const judulCatatan = document.createElement("strong");
+judulCatatan.textContent = "Catatan Penelitian: ";
+
+catatan.appendChild(judulCatatan);
+catatan.appendChild(
+  document.createTextNode(
+    d.catatan || "Belum ada catatan penelitian."
+  )
+);
+
+kartu.appendChild(catatan);
+
+// Status verifikasi
+const status = document.createElement("span");
+status.className = "status";
+status.textContent = d.status_verifikasi || "Status belum dicatat";
+kartu.appendChild(status);
 
     if (d.url_sumber) {
       try {
