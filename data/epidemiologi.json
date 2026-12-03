@@ -1,9 +1,47 @@
 
 {
-  "nama_penyakit": "Konjungtivitis Virus",
-  "nama_inggris": "Viral Conjunctivitis",
+  "nama_penyakit": "Konjungtivitis",
+  "nama_inggris": "Conjunctivitis",
   "tahun_pembaruan": 2026,
-  "satuan": "per 100.000 penduduk",
+  "cakupan": "Indonesia",
+  "jumlah_provinsi_target": 38,
   "data": [],
-  "keterangan": "Data epidemiologi sedang dalam proses pengumpulan dan verifikasi."
+  "definisi_indikator": {
+    "jumlah_kasus": {
+      "nama": "Jumlah kasus",
+      "satuan": "kasus",
+      "keterangan": "Jumlah kasus yang dilaporkan dalam penelitian atau sumber data."
+    },
+    "prevalensi": {
+      "nama": "Prevalensi",
+      "satuan": "per 100.000 penduduk",
+      "keterangan": "Proporsi seluruh kasus pada populasi dalam periode tertentu."
+    },
+    "insidensi": {
+      "nama": "Insidensi",
+      "satuan": "per 100.000 penduduk per periode",
+      "keterangan": "Kasus baru pada populasi berisiko dalam periode tertentu."
+    },
+    "proporsi_etiologi": {
+      "nama": "Proporsi etiologi",
+      "satuan": "persen",
+      "keterangan": "Proporsi penyebab tertentu di antara pasien konjungtivitis yang diteliti."
+    }
+  },
+  "format_catatan_penelitian": {
+    "id": "ID unik penelitian",
+    "kode_prov": "Kode provinsi",
+    "provinsi": "Nama provinsi",
+    "lokasi_penelitian": "Nama lokasi atau fasilitas kesehatan",
+    "tahun": "Tahun atau periode penelitian",
+    "jenis_indikator": "Jumlah kasus, prevalensi, insidensi, atau proporsi etiologi",
+    "nilai": "Nilai indikator",
+    "jumlah_kasus": "Jumlah kasus jika dilaporkan",
+    "jumlah_sampel": "Jumlah sampel jika dilaporkan",
+    "etiologi": "Virus, bakteri, alergi, lainnya, atau tidak diketahui",
+    "sumber": "Judul atau identitas publikasi",
+    "url_sumber": "Tautan publikasi",
+    "status_verifikasi": "Belum diverifikasi atau terverifikasi"
+  },
+  "keterangan": "Data dikumpulkan dari penelitian dan sumber resmi. Setiap indikator harus dibedakan berdasarkan definisi, populasi, periode, dan metode pengumpulan."
 }
