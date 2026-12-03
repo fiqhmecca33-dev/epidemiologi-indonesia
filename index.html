@@ -2,321 +2,471 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Indonesia Epidemiology Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indonesia Conjunctivitis Epidemiology</title>
 
-  <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      color: #172033;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #172033;
+}
 
-    header {
-      background: #102b46;
-      color: white;
-      padding: 25px 6%;
-    }
+header {
+  background: #102b46;
+  color: white;
+  padding: 25px 6%;
+}
 
-    header h1 { margin: 0 0 8px; }
-    header p { margin: 0; color: #c8d8e8; }
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #c8d8e8; }
 
-    main {
-      max-width: 1200px;
-      margin: auto;
-      padding: 25px 16px;
-    }
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 22px 16px;
+}
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-bottom: 20px;
-    }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
 
-    .card, .panel {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 10px #0000000d;
-    }
+.card, .panel {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px #0000000d;
+  min-width: 0;
+}
 
-    .number {
-      font-size: 28px;
-      font-weight: bold;
-      margin-top: 8px;
-      color: #147d70;
-    }
+.number {
+  font-size: 27px;
+  font-weight: bold;
+  color: #147d70;
+  margin-top: 8px;
+}
 
-    .content {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 18px;
-    }
+.muted {
+  color: #718096;
+  font-size: 13px;
+}
 
-    #map {
-      height: 530px;
-      width: 100%;
-      border-radius: 12px;
-      background: #dcecf4;
-    }
+.content {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
 
-    .panel h2 { margin-top: 0; }
+#map {
+  height: 520px;
+  width: 100%;
+  border-radius: 10px;
+  background: #dcecf4;
+}
 
-    .info {
-      padding: 12px 0;
-      border-bottom: 1px solid #e5eaf0;
-    }
+.panel h2 { margin-top: 0; }
 
-    .info strong {
-      display: block;
-      margin-bottom: 5px;
-    }
+.info {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5eaf0;
+}
 
-    .muted {
-      color: #718096;
-      font-size: 13px;
-    }
+.info strong {
+  display: block;
+  margin-bottom: 5px;
+}
 
-    .notice {
-      background: #fff7df;
-      color: #765817;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-top: 15px;
-    }
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #718096;
-      font-size: 12px;
-    }
+select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d6dee8;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+}
 
-    @media(max-width: 750px) {
-      .stats { grid-template-columns: 1fr; }
-      .content { grid-template-columns: 1fr; }
-      #map { height: 430px; }
-    }
-  </style>
+.study {
+  border: 1px solid #e1e7ef;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.study h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.study p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.study a {
+  color: #147d70;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  background: #fff2d5;
+  color: #795600;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.notice {
+  background: #fff7df;
+  color: #765817;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+.empty {
+  color: #718096;
+  padding: 18px 0;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  .stats { grid-template-columns: 1fr; }
+  .content { grid-template-columns: 1fr; }
+  #map { height: 430px; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>INDONESIA EPIDEMIOLOGY</h1>
-  <p>Viral Conjunctivitis Epidemiology Dashboard</p>
+  <h1>INDONESIA CONJUNCTIVITIS EPIDEMIOLOGY</h1>
+  <p>Interactive Epidemiology Dashboard</p>
 </header>
 
 <main>
 
-  <section class="stats">
-    <div class="card">
-      <div class="muted">Provinsi Indonesia</div>
-      <div class="number" id="totalProvinsi">38</div>
-    </div>
+<section class="stats">
+  <div class="card">
+    <div class="muted">Provinsi Indonesia</div>
+    <div class="number" id="totalProvinsi">38</div>
+  </div>
 
-    <div class="card">
-      <div class="muted">Provinsi dengan data kasus</div>
-      <div class="number" id="provinsiData">0</div>
-    </div>
+  <div class="card">
+    <div class="muted">Provinsi dengan penelitian</div>
+    <div class="number" id="provinsiData">0</div>
+  </div>
 
-    <div class="card">
-      <div class="muted">Total kasus terverifikasi</div>
-      <div class="number" id="totalKasus">Belum tersedia</div>
-    </div>
-  </section>
+  <div class="card">
+    <div class="muted">Jumlah penelitian</div>
+    <div class="number" id="totalPenelitian">0</div>
+  </div>
+</section>
 
-  <section class="content">
+<section class="content">
 
-    <div class="card">
-      <h2>Peta Epidemiologi Indonesia</h2>
-      <p class="muted">
-        Pilih salah satu provinsi pada peta untuk melihat informasinya.
-      </p>
-      <div id="map"></div>
-    </div>
+<div class="card">
+  <h2>Peta Epidemiologi Indonesia</h2>
+  <p class="muted">
+    Klik provinsi untuk melihat penelitian konjungtivitis.
+  </p>
+  <div id="map"></div>
+</div>
 
-    <div class="panel">
-      <h2>Informasi Provinsi</h2>
+<div class="panel">
+  <h2>Informasi Provinsi</h2>
 
-      <div class="info">
-        <strong>Provinsi</strong>
-        <span id="namaProvinsi">Belum dipilih</span>
-      </div>
+  <div class="info">
+    <strong>Provinsi</strong>
+    <span id="namaProvinsi">Belum dipilih</span>
+  </div>
 
-      <div class="info">
-        <strong>Kode Provinsi</strong>
-        <span id="kodeProvinsi">-</span>
-      </div>
+  <div class="info">
+    <strong>Kode Provinsi</strong>
+    <span id="kodeProvinsi">-</span>
+  </div>
 
-      <div class="info">
-        <strong>Jumlah Kasus</strong>
-        <span id="jumlahKasus">Belum tersedia</span>
-      </div>
+  <div class="info">
+    <strong>Jumlah penelitian</strong>
+    <span id="jumlahPenelitian">0</span>
+  </div>
 
-      <div class="info">
-        <strong>Prevalensi</strong>
-        <span id="prevalensi">Belum tersedia</span>
-      </div>
+  <div class="filters">
+    <select id="filterTahun">
+      <option value="">Semua tahun</option>
+    </select>
 
-      <div class="info">
-        <strong>Tahun Data</strong>
-        <span id="tahunData">Belum tersedia</span>
-      </div>
+    <select id="filterEtiologi">
+      <option value="">Semua etiologi</option>
+      <option value="Virus">Virus</option>
+      <option value="Bakteri">Bakteri</option>
+      <option value="Alergi">Alergi</option>
+      <option value="Lainnya">Lainnya</option>
+      <option value="Tidak diketahui">Tidak diketahui</option>
+    </select>
+  </div>
 
-      <div class="info">
-        <strong>Sumber Referensi</strong>
-        <span id="sumberData">Belum tersedia</span>
-      </div>
+  <h3>Hasil Penelitian</h3>
+  <div id="daftarPenelitian" class="empty">
+    Pilih provinsi pada peta untuk melihat data penelitian.
+  </div>
 
-      <div class="notice">
-        Data epidemiologi harus diverifikasi berdasarkan sumber
-        resmi atau publikasi ilmiah. Data yang belum tersedia
-        tidak akan ditampilkan sebagai angka perkiraan.
-      </div>
-    </div>
+  <div class="notice">
+    Data penelitian tidak otomatis mewakili prevalensi seluruh
+    penduduk provinsi. Perhatikan populasi, lokasi, metode,
+    periode, dan jenis indikator setiap penelitian.
+  </div>
+</div>
 
-  </section>
+</section>
 </main>
 
 <footer>
-  Indonesia Epidemiology Dashboard | Medical Research & Education
+  Indonesia Conjunctivitis Epidemiology | Medical Research & Education
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-  const map = L.map("map").setView([-2.5, 118], 4.5);
+const map = L.map("map").setView([-2.5, 118], 4.5);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(map);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
 
-  let geojsonLayer;
-  let epidemiologi = [];
-  let selectedLayer = null;
+let geojsonLayer;
+let penelitian = [];
+let provinsiAktif = null;
+let layerAktif = null;
 
-  const geojsonURL =
-    "https://raw.githubusercontent.com/mashadinoor/Indonesia-Geojson-2026/main/Geojson/indonesia_provinsi.geojson";
+const geojsonURL =
+"https://raw.githubusercontent.com/mashadinoor/Indonesia-Geojson-2026/main/Geojson/indonesia_provinsi.geojson";
 
-  async function mulaiDashboard() {
-    try {
-      const [geoResponse, dataResponse] = await Promise.all([
-        fetch(geojsonURL),
-        fetch("./data/epidemiologi.json")
-      ]);
+const el = id => document.getElementById(id);
 
-      if (!geoResponse.ok || !dataResponse.ok) {
-        throw new Error("File peta atau database tidak ditemukan.");
-      }
-
-      const geojson = await geoResponse.json();
-      const database = await dataResponse.json();
-
-      epidemiologi = database.data || [];
-
-      document.getElementById("totalProvinsi").textContent =
-        geojson.features.length;
-
-      const jumlahProvinsiAdaData = epidemiologi.filter(
-        item => item.jumlah_kasus !== null &&
-                item.jumlah_kasus !== undefined
-      ).length;
-
-      document.getElementById("provinsiData").textContent =
-        jumlahProvinsiAdaData;
-
-      const total = epidemiologi.reduce((sum, item) => {
-        const n = Number(item.jumlah_kasus);
-        return Number.isFinite(n) ? sum + n : sum;
-      }, 0);
-
-      document.getElementById("totalKasus").textContent =
-        jumlahProvinsiAdaData ? total.toLocaleString("id-ID") : "Belum tersedia";
-
-      geojsonLayer = L.geoJSON(geojson, {
-        style: function() {
-          return {
-            color: "#ffffff",
-            weight: 1,
-            fillColor: "#168b80",
-            fillOpacity: 0.75
-          };
-        },
-
-        onEachFeature: function(feature, layer) {
-          const p = feature.properties || {};
-          const nama = p.PROVINSI || p._prov || "Provinsi";
-          const kode = String(p.KODE_PROV || "");
-
-          layer.bindTooltip(nama);
-
-          layer.on("click", function() {
-            if (selectedLayer) {
-              geojsonLayer.resetStyle(selectedLayer);
-            }
-
-            selectedLayer = layer;
-
-            layer.setStyle({
-              fillColor: "#f0a52b",
-              fillOpacity: 0.9,
-              color: "#ffffff",
-              weight: 2
-            });
-
-            tampilkanProvinsi(nama, kode);
-          });
-        }
-      }).addTo(map);
-
-      map.fitBounds(geojsonLayer.getBounds());
-
-    } catch (error) {
-      console.error(error);
-      alert("Peta gagal dimuat. Periksa koneksi internet dan alamat file.");
-    }
+function formatNilai(nilai) {
+  if (nilai === null || nilai === undefined || nilai === "") {
+    return "Tidak dilaporkan";
   }
+  return Number.isFinite(Number(nilai))
+    ? Number(nilai).toLocaleString("id-ID")
+    : String(nilai);
+}
 
-  function tampilkanProvinsi(nama, kode) {
-    const data = epidemiologi.find(item =>
-      String(item.kode_prov || item.KODE_PROV || "") === kode ||
-      String(item.provinsi || "").toLowerCase() === nama.toLowerCase()
+async function mulaiDashboard() {
+  try {
+    const [geoResponse, dataResponse] = await Promise.all([
+      fetch(geojsonURL),
+      fetch("./data/epidemiologi.json")
+    ]);
+
+    if (!geoResponse.ok || !dataResponse.ok) {
+      throw new Error("File peta atau database tidak ditemukan.");
+    }
+
+    const geojson = await geoResponse.json();
+    const database = await dataResponse.json();
+
+    penelitian = Array.isArray(database.data) ? database.data : [];
+
+    el("totalProvinsi").textContent = geojson.features.length;
+    el("totalPenelitian").textContent = penelitian.length;
+
+    const provinsiUnik = new Set(
+      penelitian
+        .filter(d => d.provinsi)
+        .map(d => d.provinsi.toLowerCase())
     );
 
-    document.getElementById("namaProvinsi").textContent = nama;
-    document.getElementById("kodeProvinsi").textContent = kode || "-";
+    el("provinsiData").textContent = provinsiUnik.size;
 
-    document.getElementById("jumlahKasus").textContent =
-      data && data.jumlah_kasus != null
-        ? Number(data.jumlah_kasus).toLocaleString("id-ID")
-        : "Belum tersedia";
+    const tahun = [...new Set(
+      penelitian.map(d => d.tahun).filter(Boolean)
+    )].sort().reverse();
 
-    document.getElementById("prevalensi").textContent =
-      data && data.prevalensi_per_100000 != null
-        ? data.prevalensi_per_100000 + " per 100.000 penduduk"
-        : "Belum tersedia";
+    tahun.forEach(t => {
+      const option = document.createElement("option");
+      option.value = t;
+      option.textContent = t;
+      el("filterTahun").appendChild(option);
+    });
 
-    document.getElementById("tahunData").textContent =
-      data && data.tahun != null ? data.tahun : "Belum tersedia";
+    geojsonLayer = L.geoJSON(geojson, {
+      style: function() {
+        return {
+          color: "#ffffff",
+          weight: 1,
+          fillColor: "#168b80",
+          fillOpacity: 0.75
+        };
+      },
 
-    document.getElementById("sumberData").textContent =
-      data && data.sumber ? data.sumber : "Belum tersedia";
+      onEachFeature: function(feature, layer) {
+        const p = feature.properties || {};
+        const nama = p.PROVINSI || p._prov || "Provinsi";
+        const kode = String(p.KODE_PROV || "");
+
+        layer.bindTooltip(nama);
+
+        layer.on("click", function() {
+          if (layerAktif) {
+            geojsonLayer.resetStyle(layerAktif);
+          }
+
+          layerAktif = layer;
+          provinsiAktif = { nama, kode };
+
+          layer.setStyle({
+            fillColor: "#f0a52b",
+            fillOpacity: 0.9,
+            color: "#ffffff",
+            weight: 2
+          });
+
+          tampilkanProvinsi();
+        });
+      }
+    }).addTo(map);
+
+    map.fitBounds(geojsonLayer.getBounds());
+
+    el("filterTahun").addEventListener("change", tampilkanProvinsi);
+    el("filterEtiologi").addEventListener("change", tampilkanProvinsi);
+
+  } catch (error) {
+    console.error(error);
+    alert("Peta atau database gagal dimuat. Periksa koneksi internet.");
+  }
+}
+
+function tampilkanProvinsi() {
+  if (!provinsiAktif) return;
+
+  const { nama, kode } = provinsiAktif;
+
+  const hasil = penelitian.filter(d => {
+    const kodeSama =
+      String(d.kode_prov || "") === kode;
+
+    const namaSama =
+      String(d.provinsi || "").toLowerCase() === nama.toLowerCase();
+
+    const cocokTahun =
+      !el("filterTahun").value ||
+      String(d.tahun) === el("filterTahun").value;
+
+    const cocokEtiologi =
+      !el("filterEtiologi").value ||
+      String(d.etiologi || "").toLowerCase() ===
+      el("filterEtiologi").value.toLowerCase();
+
+    return (kodeSama || namaSama) && cocokTahun && cocokEtiologi;
+  });
+
+  el("namaProvinsi").textContent = nama;
+  el("kodeProvinsi").textContent = kode || "-";
+  el("jumlahPenelitian").textContent = hasil.length;
+
+  const daftar = el("daftarPenelitian");
+  daftar.replaceChildren();
+
+  if (hasil.length === 0) {
+    daftar.textContent =
+      "Belum ada penelitian yang sesuai dengan filter untuk provinsi ini.";
+    daftar.className = "empty";
+    return;
   }
 
-  mulaiDashboard();
+  daftar.className = "";
+
+  hasil.forEach(d => {
+    const kartu = document.createElement("article");
+    kartu.className = "study";
+
+    const judul = document.createElement("h3");
+    judul.textContent = d.sumber || "Penelitian tanpa judul";
+    kartu.appendChild(judul);
+
+    const fields = [
+      ["Lokasi", d.lokasi_penelitian],
+      ["Tahun", d.tahun],
+      ["Indikator", d.jenis_indikator],
+      ["Nilai", d.nilai],
+      ["Jumlah kasus", d.jumlah_kasus],
+      ["Jumlah sampel", d.jumlah_sampel],
+      ["Etiologi", d.etiologi]
+    ];
+
+    fields.forEach(([label, value]) => {
+      if (value !== undefined && value !== null && value !== "") {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(formatNilai(value)));
+        kartu.appendChild(p);
+      }
+    });
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = d.status_verifikasi || "Status belum dicatat";
+    kartu.appendChild(status);
+
+    if (d.url_sumber) {
+      try {
+        const url = new URL(d.url_sumber);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          const p = document.createElement("p");
+          const a = document.createElement("a");
+          a.href = url.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "Buka sumber publikasi";
+          p.appendChild(a);
+          kartu.appendChild(p);
+        }
+      } catch (e) {
+        console.warn("Tautan sumber tidak valid");
+      }
+    }
+
+    daftar.appendChild(kartu);
+  });
+}
+
+mulaiDashboard();
 </script>
 
 </body>
 </html>
-
